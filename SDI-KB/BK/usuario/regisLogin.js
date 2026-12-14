@@ -3,10 +3,11 @@ const router = express.Router();
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const pool = require('../db');
+const verificarToken = require('../validacion/verificacionToken');
 
 
 //registrar usuario
-router.post('/registrar', async(req, res) =>{
+router.post('/registrar',verificarToken, async(req, res) =>{
     const {nombre, usuario, password,rol} = req.body;
     if(
         !nombre ||
@@ -48,7 +49,7 @@ router.post('/login', async (req,res) => {
     //BUSCAR USUARIO
     const user = await pool.query('SELECT * FROM usuarios WHERE usuario = $1',[usuario]);
     if (user.rows.length === 0){
-        return res.status(400).json({mensaje:'Validar datos ingresados'});
+        return res.status(400).json({mensaje:'ERROR ingresar'});
     }
 
     //VALIDAR CONTRASEÑA
@@ -79,7 +80,7 @@ router.post('/login', async (req,res) => {
 }
 });
 
-router.get('/usuarios',async(req,res)=>{
+router.get('/usuarios',verificarToken,async(req,res)=>{
     try{
         const respuesta = await pool.query( `
             SELECT T0.id, T0.usuario,T0.nombre, T1.nombre AS "Tipo_usuario"  FROM usuarios T0 
@@ -92,7 +93,7 @@ router.get('/usuarios',async(req,res)=>{
     }
 })
 
-router.get('/roles', async(req,res)=>{
+router.get('/roles',verificarToken, async(req,res)=>{
     try{
         const respuesta = await pool.query(`
             SELECT * FROM tipousuario`);

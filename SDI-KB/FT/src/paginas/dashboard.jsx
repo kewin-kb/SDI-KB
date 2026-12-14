@@ -1,7 +1,7 @@
 import React, { useState,useEffect }  from "react";
 import ModalAgregarEquipo from '../componentes/modales/ModalAgregarEquipo';
 import ModalAgregarUsuario from "../componentes/modales/ModalAgregarColaborador.jsx";
-import axios from "axios";
+import axiosInstance from "../api/axiosInstance.js";
 
 
 
@@ -12,7 +12,7 @@ function Dashboard (){
 
 
     useEffect(()=>{
-        axios.get('http://localhost:5050/api/equipo/todosequipos')
+        axiosInstance.get('/equipo/todosequipos')
         .then((response)=>{
             setTodosEquipos(response.data);
         })

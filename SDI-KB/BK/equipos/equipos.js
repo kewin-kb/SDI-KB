@@ -1,12 +1,13 @@
 const express = require('express');
 const router = express.Router();
 const pool = require('../db');
+const verificarToken = require('../validacion/verificacionToken.js');
 
 
 
 
 // TODOS LOS EQUIPOS
-router.get('/todosequipos', async (req, res) => {
+router.get('/todosequipos',verificarToken, async (req, res) => {
     try {
     const resultado = await pool.query(`
         SELECT 		
@@ -45,10 +46,9 @@ INNER JOIN tipoequipo T2 ON T0.tipoequipo = T2.id
 INNER JOIN tipodisco T3 ON T0.tipodisco=T3.id
 INNER JOIN tiposo T4 ON T0.tiposistope=T4.id
 INNER JOIN estadoasignado T5 ON T1.estado_id = T5.id
-LEFT JOIN asignaciones T6 ON T0.activo_id=T6.activo_id
-LEFT JOIN colaborador T7 ON T6.usuario_id =  T7.id    
+LEFT JOIN asignaciones T6 ON T0.activo_id = T6.activo_id AND T6.estado = 'Activa' AND T6.fecha_devolucion IS NULL
+LEFT JOIN colaborador T7 ON T6.usuario_id = T7.id 
 ORDER BY T1.id DESC
-
         
         `);
 
@@ -61,8 +61,103 @@ ORDER BY T1.id DESC
 });
 
 
+
+
+//DETALLE DEL EQUIPO
+router.get('/detalle/:id', verificarToken, async (req, res) => {
+    try {
+        const { id } = req.params;
+
+        const resultado = await pool.query(`
+            SELECT
+                T0.id AS "idEquipo",
+                T1.id AS "idActivo",
+                T1.codigo AS "codigoActivo",
+
+                T2.id AS "idTipoEquipo",
+                T2.nombre AS "nombreTipoEquipo",
+
+                T3.nombre AS "nombreTipoDisco",
+                T4.nombre AS "tipoSistemaOperativo",
+
+                T5.id AS "idEstado",
+                T5.nombre AS "tipoEstadoAsignado",
+
+                TO_CHAR(T0.fechacompra, 'YYYY-MM-DD') AS "fechacompra",
+
+                T0.marca,
+                T0.hostname,
+                T0.modelo,
+                T0.serial,
+                T0.procesador,
+                T0.ram,
+                T0.disco,
+                T0.tipodisco,
+                T0.tiposistope,
+                T0.tipoequipo,
+                T0.garantia,
+
+
+
+                T7.nombrecompleto AS "nombreColaborador",
+                T7.apellido AS "apellidoColaborador",
+                T7.cargo AS "cargoColaborador",
+                T8.nombre AS "areaColaborador",
+                TO_CHAR(T6.fecha_asignacion, 'YYYY-MM-DD')AS "fechaAsignacion"
+
+            FROM equipos T0
+
+            INNER JOIN activos T1
+                ON T0.activo_id = T1.id
+
+            INNER JOIN tipoequipo T2
+                ON T0.tipoequipo = T2.id
+
+            INNER JOIN tipodisco T3
+                ON T0.tipodisco = T3.id
+
+            INNER JOIN tiposo T4
+                ON T0.tiposistope = T4.id
+
+            INNER JOIN estadoasignado T5
+                ON T1.estado_id = T5.id
+
+            LEFT JOIN asignaciones T6
+                ON T0.activo_id = T6.activo_id
+
+            LEFT JOIN colaborador T7
+                ON T6.usuario_id = T7.id
+            
+            LEFT JOIN areas T8
+				ON T7.area = T8.id
+
+            
+
+            WHERE T0.id = $1
+        `, [id]);
+
+        if (resultado.rows.length === 0) {
+            return res.status(404).json({
+                mensaje: 'Equipo no encontrado'
+            });
+        }
+
+        res.json(resultado.rows[0]);
+
+    } catch (error) {
+        console.error('Error al consultar detalle:', error.message);
+
+        res.status(500).json({
+            mensaje: 'Error al obtener el detalle del equipo'
+        });
+    }
+});
+
+
+
+
 //VER HISTORIAL DE EQUIPO
-router.get('/historial/:activo_id',async (req,res) =>{
+router.get('/historial/:activo_id',verificarToken,async (req,res) =>{
     try{
         const {activo_id} =req.params;
         const resultado = await pool.query(`
@@ -93,7 +188,7 @@ router.get('/historial/:activo_id',async (req,res) =>{
 
 
 //TIPOS DE EQUIPOS
-router.get('/tipo', async (req, res) =>{
+router.get('/tipo',verificarToken, async (req, res) =>{
     try{
         const resultado = await pool.query('SELECT * FROM tipoequipo ORDER BY nombre ASC');
         res.json(resultado.rows);
@@ -105,7 +200,7 @@ router.get('/tipo', async (req, res) =>{
 
 
 //TIPOS DE DISCOS
-router.get('/disco', async(req,res)=>{
+router.get('/disco',verificarToken, async(req,res)=>{
     try{
         const resultado = await pool.query('SELECT * FROM tipodisco ORDER BY nombre ASC');
         res.json(resultado.rows);
@@ -116,7 +211,7 @@ router.get('/disco', async(req,res)=>{
 });
 
 //TIPOS SISTEMA OPERATIVO
-router.get('/so', async(req,res)=>{
+router.get('/so',verificarToken, async(req,res)=>{
     try{
         const resultado = await pool.query('SELECT * FROM tiposo ORDER BY nombre ASC');
         res.json(resultado.rows);
@@ -127,7 +222,7 @@ router.get('/so', async(req,res)=>{
 });
 
 //AGREGAR EQUIPOS
-router.post('/agregarequipo', async (req, res) => {
+router.post('/agregarequipo',verificarToken, async (req, res) => {
     const {
         tipoequipo,
         marca,
@@ -347,7 +442,7 @@ router.post('/agregarequipo', async (req, res) => {
 
 
 //ACTUALIZAR EQUIPO
-router.put('/editar/:id', async(req,res) => {
+router.put('/editar/:id',verificarToken, async(req,res) => {
     const { id } = req.params;
     const {
         tipoequipo,

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import Modal from "../Modal";
-import axios from "axios";
+import axiosInstance from "../../api/axiosInstance";
 
 function ModalAsignarEquipo({
     esAbierto,
@@ -31,38 +31,60 @@ function ModalAsignarEquipo({
     // CARGAR COLABORADORES
     // =====================================================
 
-    useEffect(() => {
+    
+useEffect(() => {
 
-        if (!esAbierto) return;
+    if (!esAbierto || !equipoAAsignar?.idActivo) return;
 
-        const cargarColaborador = async () => {
+    const cargarDatos = async () => {
 
-            try {
+        try {
+            setCargando(true);
+            setMensajeError('');
 
-                const respuesta = await axios.get(
-                    'http://localhost:5050/api/asignaciones/colaboradores'
+            // Consultar colaboradores y asignación actual
+            const [respuestaColaboradores, respuestaAsignacion] =
+                await Promise.all([
+                    axiosInstance.get('/asignaciones/colaboradores'),
+                    axiosInstance.get(
+                        `/asignaciones/actual/${equipoAAsignar.idActivo}`
+                    )
+                ]);
+
+            setColaboradores(respuestaColaboradores.data);
+
+            // Si el equipo ya tiene colaborador, seleccionarlo
+            if (respuestaAsignacion.data.asignado) {
+
+                setColaboradorSeleccionado(
+                    String(respuestaAsignacion.data.colaborador.idColaborador)
                 );
 
-                setColaboradores(
-                    respuesta.data
-                );
+            } else {
 
-            } catch (err) {
+                setColaboradorSeleccionado('');
 
-                console.error(
-                    'Error cargando colaboradores:',
-                    err
-                );
-
-                setMensajeError(
-                    'No fue posible cargar los colaboradores'
-                );
             }
-        };
 
-        cargarColaborador();
+        } catch (error) {
 
-    }, [esAbierto]);
+            console.error('Error cargando datos:', error);
+
+            setMensajeError(
+                'No fue posible cargar la información del equipo.'
+            );
+
+        } finally {
+
+            setCargando(false);
+
+        }
+    };
+
+    cargarDatos();
+
+}, [esAbierto, equipoAAsignar?.idActivo]);
+
 
 
     // =====================================================
@@ -136,8 +158,8 @@ function ModalAsignarEquipo({
             );
 
 
-            const respuesta = await axios.post(
-                'http://localhost:5050/api/asignaciones/asignar',
+            const respuesta = await axiosInstance.post(
+                '/asignaciones/asignar',
                 datos
             );
 
@@ -186,6 +208,55 @@ function ModalAsignarEquipo({
         }
 
     };
+
+
+
+const handleLiberarEquipo = async () => {
+
+    const confirmar = window.confirm(
+        '¿Deseas liberar este equipo? Se registrará la fecha de devolución.'
+    );
+
+    if (!confirmar) return;
+
+    try {
+
+        setCargando(true);
+        setMensajeError('');
+        setMensajeExito('');
+
+        const respuesta = await axiosInstance.put(
+            `/asignaciones/liberar/${equipoAAsignar.idActivo}`
+        );
+
+        setMensajeExito(respuesta.data.mensaje);
+
+        setColaboradorSeleccionado('');
+
+        if (alGuardarSuccess) {
+            alGuardarSuccess();
+        }
+
+        // Cerrar después de mostrar el mensaje
+        setTimeout(() => {
+            manejarCierre();
+        }, 1200);
+
+    } catch (error) {
+
+        setMensajeError(
+            error.response?.data?.mensaje ||
+            'No fue posible liberar el equipo.'
+        );
+
+    } finally {
+
+        setCargando(false);
+
+    }
+};
+
+
 
 
     return (
@@ -307,20 +378,37 @@ function ModalAsignarEquipo({
                 )}
 
 
-                {/* BOTÓN */}
+<button
+    type="button"
+    onClick={handleLiberarEquipo}
+    disabled={cargando || !colaboradorSeleccionado}
+    className="bg-red-600 text-white px-4 py-2 rounded-lg mt-3 w-full hover:bg-red-700 disabled:opacity-50"
+>
+    {cargando ? 'Procesando...' : 'Liberar equipo'}
+</button>         
 
-                <button
-                    type="submit"
-                    disabled={cargando}
-                    className="bg-blue-600 text-white px-4 py-2 rounded-lg mt-4"
-                >
+                
 
-                    {cargando
+    <div className="mt-auto pt-4  flex gap-2">
+      <button
+        type="submit"
+        className="bg-blue-600 flex-1 p-1 rounded-lg font-bold text-white hover:invert-25 cursor-pointer "
+      >
+       {cargando
                         ? 'Asignando...'
                         : 'Asignar'
                     }
+      </button>
+      <button
+        type="button"
+        onClick={esCerrado}
+        className="rounded-lg bg-gray-300 p-1 hover:invert-20 cursor-pointer font-bold"
+      >
+        Cancelar
+      </button>
+    </div>   
 
-                </button>
+
 
             </form>
 

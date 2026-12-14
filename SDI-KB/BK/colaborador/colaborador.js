@@ -75,6 +75,103 @@ router.post('/agregarcolaborador',async(req,res)=>{
     }
 });
 
+
+
+
+router.put('/editar/:id', async (req, res) => {
+
+    const { id } = req.params;
+
+    const {
+        nombrecompleto,
+        apellido,
+        cedula,
+        area,
+        cargo
+    } = req.body;
+
+    // Validar campos obligatorios
+    if (
+        !nombrecompleto ||
+        !apellido ||
+        !cedula ||
+        !area ||
+        !cargo
+    ) {
+        return res.status(400).json({
+            mensaje: 'Todos los datos son obligatorios'
+        });
+    }
+
+    try {
+
+        // Verificar que el colaborador exista
+        const colaboradorExiste = await pool.query(
+            'SELECT id FROM colaborador WHERE id = $1',
+            [id]
+        );
+
+        if (colaboradorExiste.rowCount === 0) {
+            return res.status(404).json({
+                mensaje: 'Colaborador no encontrado'
+            });
+        }
+
+        // Verificar que la cédula no pertenezca a otro colaborador
+        const cedulaExiste = await pool.query(
+            `SELECT id
+             FROM colaborador
+             WHERE cedula = $1
+             AND id <> $2`,
+            [cedula, id]
+        );
+
+        if (cedulaExiste.rowCount > 0) {
+            return res.status(400).json({
+                mensaje: 'La cédula ya está registrada por otro colaborador'
+            });
+        }
+
+        // Actualizar colaborador
+        const actualizado = await pool.query(
+            `UPDATE colaborador
+             SET
+                nombrecompleto = $1,
+                apellido = $2,
+                cedula = $3,
+                area = $4,
+                cargo = $5
+             WHERE id = $6
+             RETURNING *`,
+            [
+                nombrecompleto,
+                apellido,
+                cedula,
+                area,
+                cargo,
+                id
+            ]
+        );
+
+        res.status(200).json({
+            mensaje: 'Colaborador actualizado correctamente',
+            colaborador: actualizado.rows[0]
+        });
+
+    } catch (error) {
+
+        console.error('Error al actualizar colaborador:', error.message);
+
+        res.status(500).json({
+            mensaje: 'Error al actualizar el colaborador'
+        });
+
+    }
+
+});
+
+
+
 router.get('/verColaboradores', async(req,res) =>{
    try{
     const respuesta = await pool.query(`
@@ -84,10 +181,11 @@ router.get('/verColaboradores', async(req,res) =>{
         T0.apellido,
         T0.cedula,
         T1.nombre AS"nombre_Area",
-        T0.cargo
+        T0.cargo,
+        T0.area AS "idArea"
         FROM colaborador T0
         INNER JOIN areas T1 ON T0.area = T1.id
-        ORDER BY T1.nombre
+        ORDER BY 5
         `)
     res.json(respuesta.rows);
    }catch(err){

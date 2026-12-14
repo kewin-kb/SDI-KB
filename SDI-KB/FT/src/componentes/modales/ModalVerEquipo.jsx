@@ -1,12 +1,14 @@
 import React, { useState } from "react";
 import ModalCentrado from "../ModalCentral";
 import { useEffect } from "react";
-import axios from "axios";
+import axiosInstance from "../../api/axiosInstance";
 
 function ModalVerEquipo({ esAbierto, esCerrado, equipoVer }) {
   const [pestanaActiva, setPestanaActiva] = useState('general');
   const [historial, setHistorial] = useState([]);
   const [cargando, setCargando] = useState(false);
+  const [detalleEquipo, setDetalleEquipo] = useState(null);
+  const [cargandoDetalle, setCargandoDetalle] = useState(false);
 
   useEffect(() => {
     if(!esAbierto || !equipoVer?.idActivo){
@@ -15,8 +17,8 @@ function ModalVerEquipo({ esAbierto, esCerrado, equipoVer }) {
     const cargarHistorial = async() =>{
       try{
         setCargando(true);
-        const respuesta = await axios.get(
-          `http://localhost:5050/api/equipo/historial/${equipoVer.idActivo}`
+        const respuesta = await axiosInstance.get(
+          `/equipo/historial/${equipoVer.idActivo}`
         );
         setHistorial(respuesta.data);
       }catch(error){
@@ -29,7 +31,46 @@ function ModalVerEquipo({ esAbierto, esCerrado, equipoVer }) {
     cargarHistorial();
   },[esAbierto, equipoVer]);
 
+
+useEffect(() => {
+
+    if (!esAbierto || !equipoVer?.idEquipo) {
+        return;
+    }
+
+    const cargarDetalleEquipo = async () => {
+
+        try {
+            setCargandoDetalle(true);
+
+            const respuesta = await axiosInstance.get(
+                `/equipo/detalle/${equipoVer.idEquipo}`
+            );
+
+            setDetalleEquipo(respuesta.data);
+
+        } catch (error) {
+
+            console.error('Error al consultar detalle:', error);
+
+            setDetalleEquipo(null);
+
+        } finally {
+            setCargandoDetalle(false);
+        }
+    };
+
+    cargarDetalleEquipo();
+
+}, [esAbierto, equipoVer?.idEquipo]);
+
+
+
+
+
+
   if (!equipoVer) return null;
+  const equipo = detalleEquipo || equipoVer;
 
   return (
 
@@ -86,64 +127,64 @@ function ModalVerEquipo({ esAbierto, esCerrado, equipoVer }) {
               <div className="row-span-2 bg-gray-200 rounded-2xl p-2 text-xl">
 
                 <div className="text-center">
-                <span className="font-bold text-2xl">Estado:{equipoVer.nombreTipoEquipo|| 'N/A'}</span>
+                <span className="font-bold text-2xl">TIPO:{equipoVer.nombreTipoEquipo|| 'N/A'}</span>
                 </div>
 
                 <div className="border-b pb-1">
                 <span className="font-bold">Marca: </span>
-                <span>{equipoVer.marca || 'N/A'}</span>
+                <span>{equipo.marca || 'N/A'}</span>
                 </div>
 
                 <div className="border-b pb-1">
                 <span className="font-bold">Modelo: </span>
-                <span>{equipoVer.modelo || 'N/A'}</span>
+                <span>{equipo.modelo || 'N/A'}</span>
                 </div>
 
                 <div className="border-b pb-1">
                 <span className="font-bold">Serial: </span>
-                <span>{equipoVer.serial|| 'N/A'}</span>
+                <span>{equipo.serial|| 'N/A'}</span>
                 </div>
 
                 <div className="border-b pb-1">
                 <span className="font-bold">Hostname: </span>
-                <span>{equipoVer.hostname|| 'N/A'}</span>
+                <span>{equipo.hostname|| 'N/A'}</span>
                 </div>
 
                 <div className="border-b pb-1">
                 <span className="font-bold">Procesador: </span>
-                <span>{equipoVer.procesador|| 'N/A'}</span>
+                <span>{equipo.procesador|| 'N/A'}</span>
                 </div>
 
 
                 <div className="border-b pb-1">
                 <span className="font-bold">Ram: </span>
-                <span>{equipoVer.ram || 'N/A'}GB</span>
+                <span>{equipo.ram || 'N/A'}GB</span>
                 </div>
 
 
                 <div className="border-b pb-1">
                 <span className="font-bold">Tipo disco: </span>
-                <span>{equipoVer.nombreTipoDisco|| 'N/A'}</span>
+                <span>{equipo.nombreTipoDisco|| 'N/A'}</span>
                 </div>
 
                 <div className="border-b pb-1">
                 <span className="font-bold">Disco: </span>
-                <span>{equipoVer.disco || 'N/A'}GB</span>
+                <span>{equipo.disco || 'N/A'}GB</span>
                 </div>
 
                 <div className="border-b pb-1">
                 <span className="font-bold">Sistema operativo: </span>
-                <span>{equipoVer.tipoSitemaOperativo || 'N/A'}</span>
+                <span>{equipo.tipoSitemaOperativo || 'N/A'}</span>
                 </div>
 
                 <div className="border-b pb-1">
                 <span className="font-bold">Fecha compra: </span>
-                <span>{equipoVer.fechacompra || 'N/A'}</span>
+                <span>{equipo.fechacompra || 'N/A'}</span>
                 </div>
 
                 <div className="border-b pb-1">
                 <span className="font-bold">Garantia: </span>
-                <span>{equipoVer.garantia || 'N/A'} meses</span>
+                <span>{equipo.garantia || 'N/A'} meses</span>
                 </div>
               </div>
 
@@ -154,25 +195,25 @@ function ModalVerEquipo({ esAbierto, esCerrado, equipoVer }) {
                 </div>
 
                 <div className="border-b pb-1">
-                  <span className="font-bold">Nombre:</span>
-                  <span>{equipoVer.nombreColaborador || 'N/A'}</span>
+                  <span className="font-bold">Nombre: </span>
+                  <span>{equipo.nombreColaborador + ' ' + equipo.apellidoColaborador || 'N/A'}</span>
                 </div>
 
 
                 <div className="border-b pb-1">
-                  <span className="font-bold">Area:</span>
-                  <span>{equipoVer.areColaborador || 'N/A'}</span>
+                  <span className="font-bold">Area: </span>
+                  <span>{equipo.areaColaborador || 'N/A'}</span>
                 </div>
 
 
                 <div className="border-b pb-1">
-                  <span className="font-bold">Cargo:</span>
-                  <span>{equipoVer.cargoColaborador|| 'N/A'}</span>
+                  <span className="font-bold">Cargo: </span>
+                  <span>{equipo.cargoColaborador|| 'N/A'}</span>
                 </div>
 
                 <div>
-                  <span className="font-bold">Asignado desde:</span>
-                  <span>{equipoVer.asignadoColaborador|| 'N/A'}</span>
+                  <span className="font-bold">Asignado desde: </span>
+                  <span>{equipo.fechaAsignacion|| 'N/A'}</span>
                 </div>
 
 

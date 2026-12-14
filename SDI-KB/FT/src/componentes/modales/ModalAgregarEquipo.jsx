@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from "react";
 import Modal from "../Modal";
-import axios from 'axios';
+import axiosInstance from "../../api/axiosInstance";
 
 function ModalAgregarEquipo({esAbierto, esCerrado, alGuardarSuccess, equipoAEditar = null}){
 
     const esModoEdicion = Boolean(equipoAEditar);
-
+ 
     const [primTipo, setPrimTipo] = useState('');
     const [tiposEquipos,setTipoEquipos] = useState([]);
     const [cargandoTiposEquipos, setCargandoTipoEquipo] = useState(true);
@@ -41,9 +41,9 @@ function ModalAgregarEquipo({esAbierto, esCerrado, alGuardarSuccess, equipoAEdit
       const cargarInfoquipo = async() =>{
         try{
           const [resTipo, resDisco, resSO] = await Promise.all([
-            axios.get('http://localhost:5050/api/equipo/tipo'),
-            axios.get('http://localhost:5050/api/equipo/disco'),
-            axios.get('http://localhost:5050/api/equipo/so')
+            axiosInstance.get('/equipo/tipo'),
+            axiosInstance.get('/equipo/disco'),
+            axiosInstance.get('/equipo/so')
           ]);
           setTipoEquipos(resTipo.data);
           setTipoDisco(resDisco.data);
@@ -133,10 +133,10 @@ const handleSubmit = async (e) => {
     try{
       if(esModoEdicion){
 
-        await axios.put(`http://localhost:5050/api/equipo/editar/${equipoAEditar.idEquipo}`, carga);
+        await axiosInstance.put(`/equipo/editar/${equipoAEditar.idEquipo}`, carga);
         setMensajeExito('Equipo actualizado exitosamente');
       }else{
-        await  axios.post('http://localhost:5050/api/equipo/agregarequipo',carga);
+        await  axiosInstance.post('/equipo/agregarequipo',carga);
         setMensajeExito('Equipo agregado exitosamente');
       }
       if(alGuardarSuccess) alGuardarSuccess();
@@ -166,7 +166,7 @@ return(
 
   <form
     onSubmit={handleSubmit}
-    className="flex flex-col h-full">
+    className="flex flex-col h-full p-1">
 
     <div className="space-y-3">
     <div className="flex items-center gap-3">
@@ -180,7 +180,12 @@ return(
         <select
           value={primTipo}
           onChange={(e) => setPrimTipo(e.target.value)}
-          className="bg-gray-200 flex-1 rounded-xl p-0.5 pl-1"
+          disabled={esModoEdicion}
+          className={`flex-1 p-0.5 rounded-xl pl-1 ${
+        esModoEdicion
+            ? 'bg-gray-300 text-gray-500 cursor-not-allowed border border-b-black'
+            : 'flex-1 bg-gray-100 p-0.5 rounded-xl pl-1 border border-blue-600'
+    }`}
         >
           {tiposEquipos.map((r) => (
             <option key={r.id} value={r.id}>
@@ -196,7 +201,7 @@ return(
         <input type="text"
         value={hostname}
         onChange={(e) =>setHostname(e.target.value)}
-        className="flex-1 bg-gray-200 p-0.5 rounded-xl pl-1"
+        className="flex-1 bg-gray-100 p-0.5 rounded-xl pl-1 border border-blue-600"
         placeholder="Ingresa hostname..."
         required
          />
@@ -205,20 +210,26 @@ return(
 
     <div className="flex items-center gap-4">
         <label>Marca:</label>
-        <input type="text"
-        value={marca}
-        onChange={(e) =>setMarca(e.target.value)}
-        className="flex-1 bg-gray-200 p-0.5 rounded-xl pl-1"
-        placeholder="Ingresa marca..."
-        required
-         />
+        <input
+    type="text"
+    value={marca}
+    onChange={(e) => setMarca(e.target.value)}
+    disabled={esModoEdicion}
+    className={`flex-1 p-0.5 rounded-xl pl-1 ${
+        esModoEdicion
+            ? 'bg-gray-300 text-gray-500 cursor-not-allowed border border-b-black'
+            : 'flex-1 bg-gray-100 p-0.5 rounded-xl pl-1 border border-blue-600'
+    }`}
+    placeholder="Ingresa marca..."
+    required
+/>
     </div>
      <div className="flex items-center gap-4">
         <label>Modelo:</label>
         <input type="text"
         value={modelo}
         onChange={(e) =>setModelo(e.target.value)}
-        className="flex-1 bg-gray-200 p-0.5 rounded-xl pl-1"
+        className="flex-1 bg-gray-100 p-0.5 rounded-xl pl-1 border border-blue-600"
         placeholder="Ingresa modelo..."
         required
          />
@@ -228,7 +239,12 @@ return(
         <input type="text"
         value={serial}
         onChange={(e) =>setSerial(e.target.value)}
-        className="flex-1 bg-gray-200 p-0.5 rounded-xl pl-1"
+        disabled={esModoEdicion}
+    className={`flex-1 p-0.5 rounded-xl pl-1 ${
+        esModoEdicion
+            ? 'bg-gray-300 text-gray-500 cursor-not-allowed border border-b-black'
+            : 'flex-1 bg-gray-100 p-0.5 rounded-xl pl-1 border border-blue-600'
+    }`}
         placeholder="Ingresa serial..."
         required
          />
@@ -238,7 +254,7 @@ return(
         <input type="text"
         value={procesador}
         onChange={(e) =>setProcesador(e.target.value)}
-        className="flex-1 bg-gray-200 p-0.5 rounded-xl pl-1"
+        className="flex-1 bg-gray-100 p-0.5 rounded-xl pl-1 border border-blue-600"
         placeholder="Ingresa procesador..."
         required
          />
@@ -248,7 +264,7 @@ return(
         <input type="number"
         value={ram}
         onChange={(e) =>setRam(e.target.value)}
-        className="flex-1 bg-gray-200 p-0.5 rounded-xl pl-1"
+         className="flex-1 bg-gray-100 p-0.5 rounded-xl pl-1 border border-blue-600"
         placeholder="Ingresa ram en (GB)..."
         required
          />
@@ -264,7 +280,7 @@ return(
         <select
           value={primDisco}
           onChange={(e) => setPrimDisco(e.target.value)}
-          className="bg-gray-200 flex-1 rounded-xl p-0.5 pl-1"
+           className="flex-1 bg-gray-100 p-0.5 rounded-xl pl-1 border border-blue-600"
         >
           {tipoDisco.map((r) => (
             <option key={r.id} value={r.id}>
@@ -279,7 +295,7 @@ return(
         <input type="number"
         value={disco}
         onChange={(e) =>setDisco(e.target.value)}
-        className="flex-1 bg-gray-200 p-0.5 rounded-xl pl-1"
+         className="flex-1 bg-gray-100 p-0.5 rounded-xl pl-1 border border-blue-600"
         placeholder="Ingresa disco en (GB)..."
         required
          />
@@ -295,7 +311,7 @@ return(
         <select
           value={primerSO}
           onChange={(e) => setPrimerSO(e.target.value)}
-          className="bg-gray-200 flex-1 rounded-xl p-0.5 pl-1"
+           className="flex-1 bg-gray-100 p-0.5 rounded-xl pl-1 border border-blue-600"
         >
           {tipoSO.map((r) => (
             <option key={r.id} value={r.id}>
@@ -310,7 +326,12 @@ return(
         <input type="date"
         value={fechaCompra}
         onChange={(e) =>setFechaCompra(e.target.value)}
-        className="flex-1 bg-gray-200 p-0.5 rounded-xl pl-1"
+        disabled={esModoEdicion}
+    className={`flex-1 p-0.5 rounded-xl pl-1 ${
+        esModoEdicion
+            ? 'bg-gray-300 text-gray-500 cursor-not-allowed border border-b-black'
+            : 'flex-1 bg-gray-100 p-0.5 rounded-xl pl-1 border border-blue-600'
+    }`}
         placeholder="Ingresa fecha compra"
         required
          />
@@ -320,7 +341,7 @@ return(
         <input type="number"
         value={garantia}
         onChange={(e) =>setGarantia(e.target.value)}
-        className="flex-1 bg-gray-200 p-0.5 rounded-xl pl-1"
+        className="flex-1 bg-gray-100 p-0.5 rounded-xl pl-1 border border-blue-600"
         placeholder="Ingresa garantia en meses..."
         required
          />

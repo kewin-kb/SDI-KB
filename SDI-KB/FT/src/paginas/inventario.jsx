@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import ModalAgregarEquipo from '../componentes/modales/ModalAgregarEquipo';
 import ModalVerEquipo from '../componentes/modales/ModalVerEquipo';
 import ModalAsignarEquipo from '../componentes/modales/ModalAsignarEquipo';
-import axios from 'axios';
+import axiosInstance from '../api/axiosInstance';
 
 
 function Inventario (){
@@ -16,7 +16,7 @@ function Inventario (){
     const [equipoParaAsignar, setEquipoParaAsignar]=useState(null);
 
     const cargarInventario = () => {
-    axios.get('http://localhost:5050/api/equipo/todosequipos')
+    axiosInstance.get('/equipo/todosequipos')
       .then((response) => {
         setTodosEquipos(response.data);
       })
@@ -72,7 +72,7 @@ return(
         </div>
     </div>
 
-    <div className=' mt-2'>
+    <div className="mt-2">
         <table className=" w-full border-collapse border border-gray-400 ">
             <thead>
             <tr>
@@ -96,7 +96,7 @@ return(
                 <td className='border-2 border-gray-300 pl-1'>{todosEquipos.serial}</td>
                 <td className='border-2 border-gray-300 pl-1'>{todosEquipos.hostname}</td>
                 <td className='border-2 border-gray-300 pl-1'>{todosEquipos.tipoEstadoAsignado}</td>
-                 <td className='border-2 border-gray-300 pl-1'>{todosEquipos.nombrecompleto} {todosEquipos.apellido}</td>
+                <td className='border-2 border-gray-300 pl-1'>{todosEquipos.nombrecompleto} {todosEquipos.apellido}</td>
                 <td className='border-2 border-gray-300 flex'>
                     <button className='w-full justify-center items-center flex border rounded-2xl hover:invert-90 cursor-pointer'
                     onClick={()=>ventanaEditarEquipo(todosEquipos)}>
@@ -104,7 +104,7 @@ return(
                     className='w-5'
                     />
                     </button>
-                    <button className='w-full justify-center items-center flex border rounded-2xl'
+                    <button className='w-full justify-center items-center flex border rounded-2xl hover:invert-90 cursor-pointer'
                     title="Editar Equipo"
                     onClick={() => abrirModalEditar(todosEquipos)}
                     >
@@ -112,9 +112,9 @@ return(
                     className='w-5'
                     />
                     </button>
-                    <button className='w-full justify-center items-center flex border rounded-2xl'
+                    <button className='w-full justify-center items-center flex border rounded-2xl hover:invert-90 cursor-pointer'
                     onClick={() => ventanaAsignarEquipo(todosEquipos)}>
-                    <img src="./img/opciones.svg" alt=""
+                    <img src="./img/asignar.svg" alt=""
                     className='w-5'
                     />
                     </button>

@@ -1,8 +1,51 @@
 const express = require('express');
 const router = express.Router();
 const pool = require('../db');
+const verificarToken = require('../validacion/verificacionToken');
 
-router.post('/asignar', async (req,res)=>{
+
+
+
+router.get('/actual/:activoId', verificarToken, async (req, res) => {
+    try {
+        const { activoId } = req.params;
+
+        const resultado = await pool.query(`
+            SELECT
+                T6.usuario_id AS "idColaborador",
+                T7.nombrecompleto,
+                T7.apellido
+            FROM asignaciones T6
+            INNER JOIN colaborador T7
+                ON T6.usuario_id = T7.id
+            WHERE T6.activo_id = $1
+            ORDER BY T6.id DESC
+            LIMIT 1
+        `, [activoId]);
+
+        if (resultado.rows.length === 0) {
+            return res.json({
+                asignado: false,
+                colaborador: null
+            });
+        }
+
+        return res.json({
+            asignado: true,
+            colaborador: resultado.rows[0]
+        });
+
+    } catch (error) {
+        console.error('Error consultando asignación:', error.message);
+
+        res.status(500).json({
+            mensaje: 'Error al consultar la asignación actual'
+        });
+    }
+});
+
+
+router.post('/asignar',verificarToken, async (req,res)=>{
     const {
         activo_id,
         colaborador_id,
@@ -36,7 +79,7 @@ router.post('/asignar', async (req,res)=>{
         if (activo.rows.length === 0){
             await client.query('ROLLBACK');
             return res.status(404).json({
-                mensaje: 'El actiov no existe'
+                mensaje: 'El activo no existe'
             });
         }
         const datosActivo = activo.rows[0];
@@ -171,6 +214,92 @@ router.post('/asignar', async (req,res)=>{
     client.release();
     } 
 });
+
+
+
+router.put('/liberar/:activoId', verificarToken, async (req, res) => {
+
+    const { activoId } = req.params;
+
+    const conexion = await pool.connect();
+
+    try {
+
+        await conexion.query('BEGIN');
+
+        // 1. Buscar y finalizar la asignación activa
+        const asignacion = await conexion.query(`
+            UPDATE asignaciones
+            SET
+                fecha_devolucion = CURRENT_TIMESTAMP,
+                estado = 'Finalizada'
+            WHERE activo_id = $1
+              AND estado = 'Activa'
+              AND fecha_devolucion IS NULL
+            RETURNING id, usuario_id
+        `, [activoId]);
+
+        if (asignacion.rowCount === 0) {
+
+            await conexion.query('ROLLBACK');
+
+            return res.status(404).json({
+                mensaje: 'El equipo no tiene una asignación activa.'
+            });
+        }
+
+        // 2. Buscar el estado Disponible
+        const estadoDisponible = await conexion.query(`
+            SELECT id
+            FROM estadoasignado
+            WHERE LOWER(nombre) = LOWER('Disponible')
+            LIMIT 1
+        `);
+
+        if (estadoDisponible.rowCount === 0) {
+
+            await conexion.query('ROLLBACK');
+
+            return res.status(400).json({
+                mensaje: 'No existe el estado Disponible en la base de datos.'
+            });
+        }
+
+        // 3. Actualizar el estado del activo
+        await conexion.query(`
+            UPDATE activos
+            SET estado_id = $1
+            WHERE id = $2
+        `, [
+            estadoDisponible.rows[0].id,
+            activoId
+        ]);
+
+        await conexion.query('COMMIT');
+
+        return res.json({
+            mensaje: 'Equipo liberado correctamente.',
+            asignacion: asignacion.rows[0]
+        });
+
+    } catch (error) {
+
+        await conexion.query('ROLLBACK');
+
+        console.error('Error al liberar equipo:', error.message);
+
+        return res.status(500).json({
+            mensaje: 'Error al liberar el equipo.'
+        });
+
+    } finally {
+
+        conexion.release();
+
+    }
+
+});
+
 
 //OBTENER LOS COLABORADORES
 router.get('/colaboradores', async (req,res)=>{
