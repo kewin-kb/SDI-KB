@@ -147,7 +147,7 @@ const handleSubmit = async (e) => {
       }, 1200);
     }catch(err){
       console.error('Error al guardar equipo:', err);
-      setMensajeError(err.response?.data?.mensaje || 'Eroror al procesar la solicitud');
+      setMensajeError(err.response?.data?.mensaje || 'Error al procesar la solicitud');
     }
   };
 

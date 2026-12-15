@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import Modal from "../Modal";
-import axios from "axios";
+import axiosInstance from "../../api/axiosInstance";
 
 function ModalAgregarUsuario({esAbierto,esCerrado,esAgregarUsuario}){
     const [mensajeError, setMensajeError] = useState('');
@@ -16,7 +16,7 @@ function ModalAgregarUsuario({esAbierto,esCerrado,esAgregarUsuario}){
     useEffect(() =>{
         const obtenerRol = async() =>{
             try {
-                const respuesta = await axios.get('http://localhost:5050/api/usuario/roles');
+                const respuesta = await axiosInstance.get('/usuario/roles');
                 setRol(respuesta.data);
                 if(respuesta.data && respuesta.data.length >0){
                     setRolPrim(respuesta.data[0].id);

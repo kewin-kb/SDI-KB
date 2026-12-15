@@ -2,13 +2,14 @@ import axios from "axios";
 import React, { useEffect, useState } from "react";
 import ModalAgregarUsuario from "../componentes/modales/ModalAgregarUsuario";
 const token = localStorage.getItem('token');
+import axiosInstance from "../api/axiosInstance.js";
 
 function Configuracion (){
     const [todosUsuarios,setTodosUsuarios] = useState([]);
     const [modalAgregarUsuarioAbierto,setModalAgregarUsuarioAbierto]=useState(false);
 
     const cargarUsuario = () =>{
-        axios.get('http://localhost:5050/api/usuario/usuarios',
+        axiosInstance.get('/usuario/usuarios',
             {
         headers: {
             Authorization: `Bearer ${token}`

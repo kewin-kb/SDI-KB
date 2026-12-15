@@ -5,7 +5,7 @@ function Modal({esAbierto,esCerrado,titulo,children }){
 
 return(
     //fondo del modal oscuro
-    <div className="fixed inset-0 bg-black/50 ">
+    <div className="fixed inset-0 bg-black/50 z-[100]">
         <div className=" bg-white w-100 h-screen ml-auto flex flex-col">
     {/*tarjta modal*/}    
         <div className="flex w-full  justify-between p-2">

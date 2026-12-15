@@ -8,6 +8,7 @@ import Dashboard from './paginas/dashboard';
 import Inventario from './paginas/inventario';
 import Colaborador from './paginas/colaborador';
 import Configuracion from './paginas/configuracion';
+import Informes from './paginas/informes';
 
 import {
     BrowserRouter,
@@ -100,6 +101,8 @@ function App() {
                     <Route path="colaborador" element={<Colaborador />} />
 
                     <Route path="configuracion" element={<Configuracion />} />
+
+                    <Route path="informes" element={<Informes />} />
 
                     <Route path="*" element={<Navigate to="/" replace />} />
 

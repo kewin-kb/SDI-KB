@@ -89,7 +89,7 @@ router.get('/usuarios',verificarToken,async(req,res)=>{
             res.json(respuesta.rows);
     }catch(err){
         console.log(err.menssage);
-        res.status(500).send('Erro al obtener datos');
+        res.status(500).send('Error al obtener datos');
     }
 })
 
@@ -101,6 +101,72 @@ router.get('/roles',verificarToken, async(req,res)=>{
     }catch(err){
         console.log(err.message);
         res.status(500).send('error al obtener datos')
+    }
+})
+
+router.get('/areas',verificarToken,async(req,res)=>{
+    try{
+        const respuesta = await pool.query(`
+            SELECT * FROM areas
+            `);
+            res.json(respuesta.rows)
+    }catch(err){
+        console.log(err.message);
+        res.status(500).send('Error al obtener areas')
+
+    }
+})
+
+router.post('/agregarArea',async(req,res)=>{
+    const{nombre}=req.body;
+    if(!nombre){
+        return res.status(400).json({
+            mensaje:'Debe de ingresar un nombre'
+        });
+    }
+    try{
+        const nuevaArea = await pool.query(
+            `INSERT INTO areas(
+            nombre)
+            VALUES(
+            $1) RETURNING *`,
+            [nombre]
+        );
+        res.status(201).json({
+            mensaje:'Area agregada correctamente',
+            area: nuevaArea.rows[0]
+        });
+    }catch(err){
+        console.error('Error al crear area',err);
+        res.status(500).json({
+            mensaje:'Error al crear area'
+        });
+    }
+});
+
+router.post('/agregarRol',async(req,res)=>{
+    const{nombre} = req.body;
+    if(!nombre){
+        return res.status(400).json({
+            mensaje:'Debe de ingresar un nombre'
+        });
+    }try{
+        const nuevoRol = await pool.query(
+            `INSERT INTO tipousuario(
+            nombre)
+            VALUES(
+            $1) RETURNING *`,
+            [nombre]
+        );
+        res.status(201).json({
+            mensaje:'Rol creado correctamente',
+            rol: nuevoRol.rows[0]
+        });
+    }catch(err){
+        console.error('Error al crear rol',err);
+        res.status(500).json({
+            mensaje:'Error al crear rold'
+        })
     }
 })
 

@@ -72,61 +72,114 @@ return(
         </div>
     </div>
 
-    <div className="mt-2">
-        <table className=" w-full border-collapse border border-gray-400 ">
-            <thead>
-            <tr>
-                <th className='border-2 border-gray-300'>Tipo</th>
-                <th className='border-2 border-gray-300'>Marca</th>
-                <th className='border-2 border-gray-300'>Modelo</th>
-                <th className='border-2 border-gray-300'>Serial</th>
-                <th className='border-2 border-gray-300'>Hostname</th>
-                <th className='border-2 border-gray-300'>Estado</th>
-                <th className='border-2 border-gray-300'>Asignado a</th>
-                <th className='border-2 border-gray-300'>Acciones</th>
-            </tr>
-            </thead>
-            <tbody>
-            {todosEquipos.map((todosEquipos) =>(
-            <tr key={todosEquipos.idEquipo}>
+<div className="mt-2 w-full overflow-x-auto rounded-lg border border-gray-300">
 
-                <td className='border-2 border-gray-300 pl-1'>{todosEquipos.nombreTipoEquipo}</td>
-                <td className='border-2 border-gray-300 pl-1'>{todosEquipos.marca}</td>
-                <td className='border-2 border-gray-300 pl-1'>{todosEquipos.modelo}</td>
-                <td className='border-2 border-gray-300 pl-1'>{todosEquipos.serial}</td>
-                <td className='border-2 border-gray-300 pl-1'>{todosEquipos.hostname}</td>
-                <td className='border-2 border-gray-300 pl-1'>{todosEquipos.tipoEstadoAsignado}</td>
-                <td className='border-2 border-gray-300 pl-1'>{todosEquipos.nombrecompleto} {todosEquipos.apellido}</td>
-                <td className='border-2 border-gray-300 flex'>
-                    <button className='w-full justify-center items-center flex border rounded-2xl hover:invert-90 cursor-pointer'
-                    onClick={()=>ventanaEditarEquipo(todosEquipos)}>
-                    <img src="./img/ojo.svg" alt=""
-                    className='w-5'
-                    />
-                    </button>
-                    <button className='w-full justify-center items-center flex border rounded-2xl hover:invert-90 cursor-pointer'
-                    title="Editar Equipo"
-                    onClick={() => abrirModalEditar(todosEquipos)}
-                    >
-                    <img src="./img/editar.svg" alt=""
-                    className='w-5'
-                    />
-                    </button>
-                    <button className='w-full justify-center items-center flex border rounded-2xl hover:invert-90 cursor-pointer'
-                    onClick={() => ventanaAsignarEquipo(todosEquipos)}>
-                    <img src="./img/asignar.svg" alt=""
-                    className='w-5'
-                    />
-                    </button>
-                </td>
-                
+    <table className="min-w-max w-full border-collapse">
+
+        <thead>
+            <tr>
+                <th className="border p-2 whitespace-nowrap">Tipo</th>
+                <th className="border p-2 whitespace-nowrap">Marca</th>
+                <th className="border p-2 whitespace-nowrap">Modelo</th>
+                <th className="border p-2 whitespace-nowrap">Serial</th>
+                <th className="border p-2 whitespace-nowrap">Hostname</th>
+                <th className="border p-2 whitespace-nowrap">Estado</th>
+                <th className="border p-2 whitespace-nowrap">Asignado a</th>
+                <th className="
+    border
+    p-2
+    whitespace-nowrap
+    sticky
+    right-0
+    z-0
+    bg-blue-100
+">
+    Acciones
+</th>
             </tr>
-                ))}
-                
-        
-            </tbody>
-        </table>
+        </thead>
+
+        <tbody>
+            {todosEquipos.map((equipo) => (
+                <tr key={equipo.idEquipo}>
+
+                    <td className="border p-2 whitespace-nowrap">
+                        {equipo.nombreTipoEquipo}
+                    </td>
+
+                    <td className="border p-2 whitespace-nowrap">
+                        {equipo.marca}
+                    </td>
+
+                    <td className="border p-2 whitespace-nowrap">
+                        {equipo.modelo}
+                    </td>
+
+                    <td className="border p-2 whitespace-nowrap">
+                        {equipo.serial}
+                    </td>
+
+                    <td className="border p-2 whitespace-nowrap">
+                        {equipo.hostname}
+                    </td>
+
+                    <td className="border p-2 whitespace-nowrap">
+                        {equipo.tipoEstadoAsignado}
+                    </td>
+
+                    <td className="border p-2 whitespace-nowrap">
+                        {equipo.nombrecompleto
+                            ? `${equipo.nombrecompleto} ${equipo.apellido || ''}`
+                            : 'Sin asignar'}
+                    </td>
+
+                    <td className="
+    border
+    p-2
+    whitespace-nowrap
+    sticky
+    right-0
+    z-0
+    bg-white
+">
+
+    <div className="flex items-center gap-1">
+
+        <button
+            onClick={() => ventanaEditarEquipo(equipo)}
+            className="border rounded-lg p-1 hover:bg-gray-200"
+            title="Ver equipo"
+        >
+            <img src="/img/ojo.svg" className="w-5" alt="" />
+        </button>
+
+        <button
+            onClick={() => abrirModalEditar(equipo)}
+            className="border rounded-lg p-1 hover:bg-gray-200"
+            title="Editar equipo"
+        >
+            <img src="/img/editar.svg" className="w-5" alt="" />
+        </button>
+
+        <button
+            onClick={() => ventanaAsignarEquipo(equipo)}
+            className="border rounded-lg p-1 hover:bg-gray-200"
+            title="Asignar equipo"
+        >
+            <img src="/img/opciones.svg" className="w-5" alt="" />
+        </button>
+
     </div>
+
+</td>
+
+                </tr>
+            ))}
+        </tbody>
+
+    </table>
+
+</div>
 
 
 

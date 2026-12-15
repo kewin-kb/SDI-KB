@@ -3,7 +3,7 @@ import React from "react";
 function ModalCentrado({esAbierto,esCerrado,titulo,children}){
     if (!esAbierto) return null;
     return(
-        <div className="fixed bg-black/50   inset-0 flex justify-center items-center ">
+        <div className="fixed bg-black/50 z-[100]  inset-0 flex justify-center items-center ">
             <div className="bg-white h-200 p-3 rounded-2xl min-w-2/4">
 
             <div className="w-full flex justify-between">

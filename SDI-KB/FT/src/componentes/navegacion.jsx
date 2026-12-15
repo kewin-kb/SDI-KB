@@ -35,7 +35,7 @@ function BarraNavegacion({cerrarSesion}){
 return(
     <div className="flex min-h-screen bg-gray-100"> 
 
-    <aside className={`bg-blue-600 text-white h-screen flex flex-col relative durration-300 ${open ? "w-50":"w-20"}`}> 
+    <aside className={`bg-blue-700 text-white h-screen flex flex-col relative durration-300 ${open ? "w-50":"w-20"}`}> 
     <button onClick={()=> setOpen(!open)}
         className="absolute -right-2 top-10 z-10 bg-white text-blue-800 rounded-xl p-1 cursor-pointer shadow border-blue-600 border-2"
     >
@@ -141,7 +141,7 @@ return(
 
 
 
-        <main className="flex-1 pl-2">
+        <main className="flex-1 px-2 min-w-0 min-h-screen bg-white ">
             <Outlet />
         </main>
     </div>
