@@ -278,7 +278,7 @@ router.post('/agregarequipo',verificarToken, async (req, res) => {
 
 
 
-//cAsignar estado activo
+//Asignar estado activo
     const tipoActivo = await client.query(
         `
         SELECT id

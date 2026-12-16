@@ -2,7 +2,9 @@ import React, { useEffect, useState } from 'react';
 import ModalAgregarEquipo from '../componentes/modales/ModalAgregarEquipo';
 import ModalVerEquipo from '../componentes/modales/ModalVerEquipo';
 import ModalAsignarEquipo from '../componentes/modales/ModalAsignarEquipo';
+import ModalAgregarMonitor from '../componentes/modales/ModalAgregarMonitor';
 import axiosInstance from '../api/axiosInstance';
+
 
 
 function Inventario (){
@@ -14,6 +16,9 @@ function Inventario (){
 
     const [modalAsignarEquipo, setAsignarEquipo]= useState(false);
     const [equipoParaAsignar, setEquipoParaAsignar]=useState(null);
+
+
+    const [modalAgregarMonitor,setModalAgregarMonitor] =useState(false);
 
     const cargarInventario = () => {
     axiosInstance.get('/equipo/todosequipos')
@@ -35,6 +40,9 @@ const abrirModalAgregar = () => {
     setEquipoSeleccionado(null);
     setModalFormularioAbierto(true);
 };
+
+
+
 
 //abrir modal para editar equipo registrado
 const abrirModalEditar = (equipo) =>{
@@ -59,15 +67,22 @@ return(
     <h2 className="text-center w-full text-3xl font-bold">INVENTARIOS</h2>
 
     <div className=''>
-        <div className='grid grid-cols-2 space-x-1'>
-        <a  onClick={abrirModalAgregar}className="bg-blue-600  flex justify-center items-center cursor-pointer rounded-xl p-1 text-white hover:invert-20 ">
+        <div className='grid grid-cols-3 space-x-1'>
+        <a  onClick={abrirModalAgregar}
+        className="bg-blue-600  flex justify-center items-center cursor-pointer rounded-xl p-1 text-white hover:invert-20 ">
                 <img src="./img/agregar.svg" alt="" className="w-8 brightness-0 invert" />
                 <span className="">Agregar equipo</span>
         </a>
 
+        <a onClick={()=>setModalAgregarMonitor(true)} 
+        className="bg-blue-600  flex justify-center items-center cursor-pointer rounded-xl p-1 text-white hover:invert-20 ">
+                <img src="./img/agregar.svg" alt="" className="w-8 brightness-0 invert" />
+                <span className="">Agregar Monitor</span>
+        </a>
+
         <a href='#' className="bg-blue-600  flex justify-center items-center cursor-pointer rounded-xl p-1 text-white hover:invert-20 ">
                 <img src="./img/descargar.svg" alt="" className="w-8 brightness-0 invert" />
-                <span className="">Descargar inventario</span>
+                <span className="">Periferico</span>
         </a>
         </div>
     </div>
@@ -214,6 +229,12 @@ return(
       }}
       equipoAAsignar={equipoParaAsignar}
       alGuardarSuccess={cargarInventario}
+      />
+
+      <ModalAgregarMonitor
+      esAbierto={modalAgregarMonitor}
+      esCerrado={()=>setModalAgregarMonitor(false)}
+      esAgregarMon={cargarInventario}
       />
 
 
