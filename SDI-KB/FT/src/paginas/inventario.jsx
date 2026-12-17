@@ -3,6 +3,7 @@ import ModalAgregarEquipo from '../componentes/modales/ModalAgregarEquipo';
 import ModalVerEquipo from '../componentes/modales/ModalVerEquipo';
 import ModalAsignarEquipo from '../componentes/modales/ModalAsignarEquipo';
 import ModalAgregarMonitor from '../componentes/modales/ModalAgregarMonitor';
+import ModalAgregarPeriferico from '../componentes/modales/ModalAgregarPerife';
 import axiosInstance from '../api/axiosInstance';
 
 
@@ -19,6 +20,7 @@ function Inventario (){
 
 
     const [modalAgregarMonitor,setModalAgregarMonitor] =useState(false);
+    const [modalAgregarPeriferico,setModalAgregarPeriferico] =useState(false);
 
     const cargarInventario = () => {
     axiosInstance.get('/equipo/todosequipos')
@@ -80,7 +82,7 @@ return(
                 <span className="">Agregar Monitor</span>
         </a>
 
-        <a href='#' className="bg-blue-600  flex justify-center items-center cursor-pointer rounded-xl p-1 text-white hover:invert-20 ">
+        <a onClick={()=>setModalAgregarPeriferico(true)} className="bg-blue-600  flex justify-center items-center cursor-pointer rounded-xl p-1 text-white hover:invert-20 ">
                 <img src="./img/descargar.svg" alt="" className="w-8 brightness-0 invert" />
                 <span className="">Periferico</span>
         </a>
@@ -236,7 +238,11 @@ return(
       esCerrado={()=>setModalAgregarMonitor(false)}
       esAgregarMon={cargarInventario}
       />
-
+    <ModalAgregarPeriferico
+        esAbierto={modalAgregarPeriferico}
+        esCerrado={()=>setModalAgregarPeriferico(false)}
+        esAgregarPer={cargarInventario}
+    />
 
     </div>
     

@@ -29,7 +29,7 @@ function ModalAgregarMonitor({esAbierto,esCerrado,esAgregarMon}){
         setModelo('');
         setSerial('');
         setTamano('');
-        setCondicion('');
+        setCondicion(null);
         setFechaCompra('');
         setGarantia('');
     }
@@ -43,7 +43,7 @@ function ModalAgregarMonitor({esAbierto,esCerrado,esAgregarMon}){
             !modelo.trim() ||
             !serial.trim() ||
             !tamano.trim() ||
-            !condicion
+            condicion === null
        
         ){
             setMensajeError('Error todos los campos son obligatorios');
@@ -63,8 +63,8 @@ function ModalAgregarMonitor({esAbierto,esCerrado,esAgregarMon}){
             serial: serial.trim(),
             tamano: tamano.trim(),
             condicion: condicion,
-            fechaCompra: fechaCompra.trim(),
-            garantia: garantia.trim(),
+            fechaCompra: condicion ? fechaCompra : null,
+            garantia: condicion ? Number(garantia): null,
             usuario_id: usuario_id?.id
         };
         try{
@@ -97,7 +97,7 @@ return(
     titulo="Agregar monitor"
     >
     <form
-        className="flex items-center h-full p-1"
+        className="flex flex-col h-full p-1"
         onSubmit={enviarMonitor}
     >
         <div className="space-y-3  w-full">
@@ -139,12 +139,13 @@ return(
                  />
             </div>
 
-            <div className="items-center flex flex-wrap gap-3">
+            <div className="items-center flex flex-wrap gap-2">
                 <label className="w-3xs">Monitor nuevo?</label>
-                <div className=" items-center justify-center w-full grid grid-cols-2"> 
+                <div className=" items-center justify-center w-full grid grid-cols-2 mb-4"> 
                     <button
+                        type="button"
                         onClick={()=>setCondicion(true)}
-                        className={`py-1 mx-1 rounded-xl border-2 font-semibold 
+                        className={`py-1 mx-1 rounded-xl border-2 font-semibold border-l-2 
                             transition-all duration-200 flex items-center justify-center cursor-pointer
                         ${
                             condicion === true
@@ -174,19 +175,19 @@ return(
                 </div>
 
                 {condicion === true && (
-                    <div className="w-full">
-                        <div>
-                            <label> Fecha de compra: </label>
+                    <div className="w-full border-t-4 pt-2 ">
+                        <div className="flex items-center">
+                            <label> Fecha de compra:</label>
                             <input type="date"
-                            className="p-1 rounded-xl border border-blue-600 bg-gray-200"
+                            className="p-1 rounded-xl border border-blue-600 bg-gray-200 flex-1 "
                             value={fechaCompra}
                             onChange={(e)=> setFechaCompra(e.target.value)}
                             />
                         </div>
-                        <div className="pt-2">
+                        <div className="pt-2 flex items-center">
                             <label> Garantia: </label>
                             <input type="number"
-                            className="p-1 rounded-xl border border-blue-600 bg-gray-200"
+                            className="p-1 rounded-xl border border-blue-600 bg-gray-200 flex-1"
                             value={garantia}
                             onChange={(e)=> setGarantia(e.target.value)}
                             />
@@ -198,23 +199,35 @@ return(
                 }
                 
             </div>
-
+        
         </div>
+        <div className="mt-auto pt-4 gap-2   flex" >
             <button
-            type="submit">
-                enviar
+                type="submit"
+                className="bg-blue-600 flex-1 p-1 rounded-lg font-bold text-white hover:invert-25 cursor-pointer "
+                >
+                Guardar monitor
             </button>
 
+            <button
+                onClick={manejarCierre}
+                className="rounded-lg bg-gray-300 p-1 hover:invert-20 cursor-pointer font-bold"
+                >
+                Cancelar
+            </button>
+        </div> 
+
+        
         </form>
-        {mensajeError && (
-      <div className="bg-red-100 text-red-600 p-2 rounded-lg text-sm text-center mt-2">
+    {mensajeError && (
+        <div className="bg-red-100 text-red-600 p-2 rounded-lg text-sm text-center mt-2">
         {mensajeError}
-      </div>
+        </div>
     )}
    {mensajeExito && (
-      <div className="bg-green-100 text-green-600 p-2 rounded-lg text-sm mt-2">
+        <div className="bg-green-100 text-green-600 p-2 rounded-lg text-sm mt-2">
         {mensajeExito}
-      </div>
+        </div>
     )}
         </Modal>
     )

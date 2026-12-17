@@ -78,8 +78,8 @@ useEffect(() => {
 
     <div className="">
       <div className=" flex justify-center text-3xl">
-        <h4 className="font-bold">Equipo:</h4>
-        <span className="bg-blue-600 rounded-2xl px-1 text-white font-bold">{equipoVer.serial}</span>
+        <h4 className="font-bold text-2xl">Equipo:</h4>
+        <span className="bg-blue-600 rounded-2xl px-1 text-white text-2xl font-bold">{equipoVer.serial}</span>
 
       </div>
 
@@ -121,13 +121,369 @@ useEffect(() => {
       </div>
 
         {pestanaActiva === 'general' && (
+          <div>
+          <div className=" border-l-3 rounded-l mt-2 p-1 bg-gray-200 rounded-xl border-blue-600">
+            
+            <span className="font-bold text-2xl">Información del equipo:</span>
 
+            <div className="grid grid-cols-3 text-xl">
+            
+            <div>
+                <span className="font-bold">Tipo: </span>
+                <span>{equipoVer.nombreTipoEquipo|| 'N/A'}</span>
+            </div>
+            
+            <div>
+                <span className="font-bold">Marca: </span>
+                <span>{equipo.marca || 'N/A'}</span>
+            </div>
+            
+            <div>
+                <span className="font-bold">Modelo: </span>
+                <span>{equipo.modelo || 'N/A'}</span>
+            </div>
+
+            <div>
+                <span className="font-bold">Serial: </span>
+                <span>{equipo.serial || 'N/A'}</span>
+            </div>
+            
+            <div>
+                <span className="font-bold">Hostname: </span>
+                <span>{equipo.hostname || 'N/A'}</span>
+            </div>
+            <div>
+                <span className="font-bold">Procesador: </span>
+                <span>{equipo.procesador || 'N/A'}</span>
+            </div>
+            <div>
+                <span className="font-bold">Ram: </span>
+                <span>{equipo.ram || 'N/A'} GB</span>
+            </div>
+            <div>
+                <span className="font-bold">Tipo Disco: </span>
+                <span>{equipo.nombreTipoDisco || 'N/A'}</span>
+            </div>
+            <div>
+                <span className="font-bold">Disco: </span>
+                <span>{equipo.disco || 'N/A'} GB</span>
+            </div>
+            <div>
+                <span className="font-bold">S.O: </span>
+                <span>{equipo.tipoSitemaOperativo || 'N/A'}</span>
+            </div>
+            <div>
+                <span className="font-bold">Fecha compra: </span>
+                <span>{equipo.fechacompra || 'N/A'}</span>
+            </div>
+            <div>
+                <span className="font-bold">Garantia: </span>
+                <span>{equipo.garantia || 'N/A'} meses</span>
+            </div>
+
+
+
+
+
+            </div>
+
+          </div>
+
+
+
+           <div className=" border-l-3 rounded-l mt-2 p-1 bg-gray-200 rounded-xl border-green-600">
+            
+            <span className="font-bold text-2xl">Monitor asignado:</span>
+
+            <div className="grid grid-cols-3 text-xl">
+            
+            <div>
+                <span className="font-bold">Tipo: </span>
+                <span>{equipoVer.nombreTipoEquipo|| 'N/A'}</span>
+            </div>
+            
+            <div>
+                <span className="font-bold">Marca: </span>
+                <span>{equipo.marca || 'N/A'}</span>
+            </div>
+            
+            <div>
+                <span className="font-bold">Modelo: </span>
+                <span>{equipo.modelo || 'N/A'}</span>
+            </div>
+
+            <div>
+                <span className="font-bold">Serial: </span>
+                <span>{equipo.serial || 'N/A'}</span>
+            </div>
+            
+            <div>
+                <span className="font-bold">Hostname: </span>
+                <span>{equipo.hostname || 'N/A'}</span>
+            </div>
+            <div>
+                <span className="font-bold">Procesador: </span>
+                <span>{equipo.procesador || 'N/A'}</span>
+            </div>
+            <div>
+                <span className="font-bold">Ram: </span>
+                <span>{equipo.ram || 'N/A'} GB</span>
+            </div>
+            <div>
+                <span className="font-bold">Tipo Disco: </span>
+                <span>{equipo.nombreTipoDisco || 'N/A'}</span>
+            </div>
+            <div>
+                <span className="font-bold">Disco: </span>
+                <span>{equipo.disco || 'N/A'} GB</span>
+            </div>
+            <div>
+                <span className="font-bold">S.O: </span>
+                <span>{equipo.tipoSitemaOperativo || 'N/A'}</span>
+            </div>
+            <div>
+                <span className="font-bold">Fecha compra: </span>
+                <span>{equipo.fechacompra || 'N/A'}</span>
+            </div>
+            <div>
+                <span className="font-bold">Garantia: </span>
+                <span>{equipo.garantia || 'N/A'} meses</span>
+            </div>
+
+
+
+
+
+            </div>
+
+          </div>
+
+
+           <div className=" border-l-3 rounded-l mt-2 p-1 bg-gray-200 rounded-xl border-blue-600">
+            
+            <span className="font-bold text-2xl">Información del equipo:</span>
+
+            <div className="grid grid-cols-3 text-xl">
+            
+            <div>
+                <span className="font-bold">Tipo: </span>
+                <span>{equipoVer.nombreTipoEquipo|| 'N/A'}</span>
+            </div>
+            
+            <div>
+                <span className="font-bold">Marca: </span>
+                <span>{equipo.marca || 'N/A'}</span>
+            </div>
+            
+            <div>
+                <span className="font-bold">Modelo: </span>
+                <span>{equipo.modelo || 'N/A'}</span>
+            </div>
+
+            <div>
+                <span className="font-bold">Serial: </span>
+                <span>{equipo.serial || 'N/A'}</span>
+            </div>
+            
+            <div>
+                <span className="font-bold">Hostname: </span>
+                <span>{equipo.hostname || 'N/A'}</span>
+            </div>
+            <div>
+                <span className="font-bold">Procesador: </span>
+                <span>{equipo.procesador || 'N/A'}</span>
+            </div>
+            <div>
+                <span className="font-bold">Ram: </span>
+                <span>{equipo.ram || 'N/A'} GB</span>
+            </div>
+            <div>
+                <span className="font-bold">Tipo Disco: </span>
+                <span>{equipo.nombreTipoDisco || 'N/A'}</span>
+            </div>
+            <div>
+                <span className="font-bold">Disco: </span>
+                <span>{equipo.disco || 'N/A'} GB</span>
+            </div>
+            <div>
+                <span className="font-bold">S.O: </span>
+                <span>{equipo.tipoSitemaOperativo || 'N/A'}</span>
+            </div>
+            <div>
+                <span className="font-bold">Fecha compra: </span>
+                <span>{equipo.fechacompra || 'N/A'}</span>
+            </div>
+            <div>
+                <span className="font-bold">Garantia: </span>
+                <span>{equipo.garantia || 'N/A'} meses</span>
+            </div>
+
+
+
+
+
+            </div>
+
+          </div>
+           <div className=" border-l-3 rounded-l mt-2 p-1 bg-gray-200 rounded-xl border-blue-600">
+            
+            <span className="font-bold text-2xl">Información del equipo:</span>
+
+            <div className="grid grid-cols-3 text-xl">
+            
+            <div>
+                <span className="font-bold">Tipo: </span>
+                <span>{equipoVer.nombreTipoEquipo|| 'N/A'}</span>
+            </div>
+            
+            <div>
+                <span className="font-bold">Marca: </span>
+                <span>{equipo.marca || 'N/A'}</span>
+            </div>
+            
+            <div>
+                <span className="font-bold">Modelo: </span>
+                <span>{equipo.modelo || 'N/A'}</span>
+            </div>
+
+            <div>
+                <span className="font-bold">Serial: </span>
+                <span>{equipo.serial || 'N/A'}</span>
+            </div>
+            
+            <div>
+                <span className="font-bold">Hostname: </span>
+                <span>{equipo.hostname || 'N/A'}</span>
+            </div>
+            <div>
+                <span className="font-bold">Procesador: </span>
+                <span>{equipo.procesador || 'N/A'}</span>
+            </div>
+            <div>
+                <span className="font-bold">Ram: </span>
+                <span>{equipo.ram || 'N/A'} GB</span>
+            </div>
+            <div>
+                <span className="font-bold">Tipo Disco: </span>
+                <span>{equipo.nombreTipoDisco || 'N/A'}</span>
+            </div>
+            <div>
+                <span className="font-bold">Disco: </span>
+                <span>{equipo.disco || 'N/A'} GB</span>
+            </div>
+            <div>
+                <span className="font-bold">S.O: </span>
+                <span>{equipo.tipoSitemaOperativo || 'N/A'}</span>
+            </div>
+            <div>
+                <span className="font-bold">Fecha compra: </span>
+                <span>{equipo.fechacompra || 'N/A'}</span>
+            </div>
+            <div>
+                <span className="font-bold">Garantia: </span>
+                <span>{equipo.garantia || 'N/A'} meses</span>
+            </div>
+
+
+
+
+
+            </div>
+
+          </div>
+           <div className=" border-l-3 rounded-l mt-2 p-1 bg-gray-200 rounded-xl border-blue-600">
+            
+            <span className="font-bold text-2xl">Información del equipo:</span>
+
+            <div className="grid grid-cols-3 text-xl">
+            
+            <div>
+                <span className="font-bold">Tipo: </span>
+                <span>{equipoVer.nombreTipoEquipo|| 'N/A'}</span>
+            </div>
+            
+            <div>
+                <span className="font-bold">Marca: </span>
+                <span>{equipo.marca || 'N/A'}</span>
+            </div>
+            
+            <div>
+                <span className="font-bold">Modelo: </span>
+                <span>{equipo.modelo || 'N/A'}</span>
+            </div>
+
+            <div>
+                <span className="font-bold">Serial: </span>
+                <span>{equipo.serial || 'N/A'}</span>
+            </div>
+            
+            <div>
+                <span className="font-bold">Hostname: </span>
+                <span>{equipo.hostname || 'N/A'}</span>
+            </div>
+            <div>
+                <span className="font-bold">Procesador: </span>
+                <span>{equipo.procesador || 'N/A'}</span>
+            </div>
+            <div>
+                <span className="font-bold">Ram: </span>
+                <span>{equipo.ram || 'N/A'} GB</span>
+            </div>
+            <div>
+                <span className="font-bold">Tipo Disco: </span>
+                <span>{equipo.nombreTipoDisco || 'N/A'}</span>
+            </div>
+            <div>
+                <span className="font-bold">Disco: </span>
+                <span>{equipo.disco || 'N/A'} GB</span>
+            </div>
+            <div>
+                <span className="font-bold">S.O: </span>
+                <span>{equipo.tipoSitemaOperativo || 'N/A'}</span>
+            </div>
+            <div>
+                <span className="font-bold">Fecha compra: </span>
+                <span>{equipo.fechacompra || 'N/A'}</span>
+            </div>
+            <div>
+                <span className="font-bold">Garantia: </span>
+                <span>{equipo.garantia || 'N/A'} meses</span>
+            </div>
+
+
+
+
+
+            </div>
+
+          </div>
+
+
+          </div>
+          
+
+
+          
+            
+          )}
+
+         {pestanaActiva === 'asignacion' && (
             <div className="m-2">
-              <div className="grid grid-flow-col grid-row-3 gap-4">
-              <div className="row-span-2 bg-gray-200 rounded-2xl p-2 text-xl">
+              <div className="grid grid-flow-col-1  gap-4">
+
+              <div className="row-span-1  rounded-2xl p-2 text-ml border-l-5 ">
+                <span className="text-2xl">Informacion tecnica:</span>
+
+                <div className="border-b-10">
+                  <h1>hola</h1>
+                </div>
+
+
+
 
                 <div className="text-center">
-                <span className="font-bold text-2xl">TIPO:{equipoVer.nombreTipoEquipo|| 'N/A'}</span>
+                <span className="font-bold">Tipo:{equipoVer.nombreTipoEquipo|| 'N/A'}</span>
+                
                 </div>
 
                 <div className="border-b pb-1">
@@ -222,7 +578,7 @@ useEffect(() => {
 
               <div className="bg-gray-200 rounded-2xl p-1 ">
                 <span className="flex text-center justify-center text-2xl font-bold pb-2">Acciones rapidas</span>
-                <div className=" content-center">
+              <div className=" content-center">
                 <a href="" className="flex border-2 rounded-xl  border-blue-600 text-center justify-center mb-2 hover:invert-50 ">
                   <img src="./img/editar.svg" alt=""
                     className='w-5'
@@ -246,12 +602,6 @@ useEffect(() => {
 
 
               
-            </div>
-          )}
-
-         {pestanaActiva === 'asignacion' && (
-            <div>
-              holas asginacion
             </div>
          )}
 

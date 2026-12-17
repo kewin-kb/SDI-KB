@@ -1,23 +1,87 @@
+
 import React from "react";
 
-function ModalCentrado({esAbierto,esCerrado,titulo,children}){
-    if (!esAbierto) return null;
-    return(
-        <div className="fixed bg-black/50 z-[100]  inset-0 flex justify-center items-center ">
-            <div className="bg-white h-200 p-3 rounded-2xl min-w-2/4">
+function ModalCentrado({ esAbierto, esCerrado, titulo, children }) {
 
-            <div className="w-full flex justify-between">
-            <h3 className="w-full text-center font-bold text-4xl mb-3">{titulo}</h3>
-            <button onClick={esCerrado}
-            className="bg-red-500 text-4xl rounded-4xl px-2  text-white hover:invert-25 cursor-pointer">X</button>
-            </div>
-            <div>
-                {children}
-            </div>
+    if (!esAbierto) return null;
+
+    return (
+        <div className="
+            fixed inset-0 z-50
+            bg-black/50
+            flex justify-center items-center
+            p-3
+        ">
+
+            <div className="
+                bg-white
+                w-full
+                max-w-5xl
+                h-[90vh]
+                max-h-[90vh]
+                min-h-0
+                p-3
+                rounded-2xl
+                shadow-2xl
+                flex flex-col
+                overflow-hidden
+            ">
+
+                {/* ENCABEZADO */}
+                <div className="
+                    w-full
+                    flex justify-between items-center
+                    shrink-0
+                    border-b
+                    pb-2
+                    mb-2
+                ">
+
+                    <h3 className="
+                        w-full
+                        text-center
+                        font-bold
+                        text-2xl
+                    ">
+                        {titulo}
+                    </h3>
+
+                    <button
+                        type="button"
+                        onClick={esCerrado}
+                        className="
+                            bg-red-500
+                            text-3xl
+                            rounded-full
+                            px-3
+                            text-white
+                            hover:bg-red-600
+                            cursor-pointer
+                            shrink-0
+                        "
+                    >
+                        X
+                    </button>
+
+                </div>
+
+                {/* CONTENIDO CON SCROLL */}
+                <div className="
+                    flex-1
+                    min-h-0
+                    overflow-y-auto
+                    overflow-x-auto
+                    w-full
+                ">
+
+                    {children}
+
+                </div>
+
             </div>
 
         </div>
-    )
+    );
 }
 
 export default ModalCentrado;
