@@ -50,14 +50,16 @@ function ModalCentrado({ esAbierto, esCerrado, titulo, children }) {
                         type="button"
                         onClick={esCerrado}
                         className="
-                            bg-red-500
-                            text-3xl
-                            rounded-full
-                            px-3
+                           bg-red-500
                             text-white
+                            text-2xl
+                            rounded-full
+                            w-10 h-10
+                            flex items-center justify-center
                             hover:bg-red-600
-                            cursor-pointer
                             shrink-0
+                            cursor-pointer
+                            
                         "
                     >
                         X

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useEffect } from "react";
 import ModalAgregarArea from "../componentes/modales/ModalAgregarArea.jsx";
 import ModalAgregarRoles from "../componentes/modales/ModalAgregarRoles.jsx";
+import ModalAgregarEquipo from "../componentes/modales/ModalAgregarEquipov2.jsx";
 
 
 
@@ -13,6 +14,8 @@ function informes (){
 
     const [todosRoles,setTodosRoles] = useState([]);
     const [modalAgregarRol,setModalAgregarRol] = useState(false);
+    
+    const [modalAgregarEquipo,setModalAgregarEquipo]=useState(false);
 
     
 
@@ -95,6 +98,11 @@ function informes (){
 
             <div className="bg-amber-200 m-2">
                 <h2>tipo de disco</h2>
+                <button
+                onClick={()=>setModalAgregarEquipo(true)}
+                className="bg-blue-500 p-2 rounded-2xl cursor-pointer hover:bg-blue-400 mt-2">
+                    AGREGAR EQUIPO
+                </button>
             </div>
             <div className="bg-amber-200 m-2">
                 <h2>sistema operativo</h2>
@@ -113,6 +121,12 @@ function informes (){
         esAgregarRol={cargarRoles}
         />
 
+
+        <ModalAgregarEquipo
+        esAbierto={modalAgregarEquipo}
+        esCerrado={()=>setModalAgregarEquipo(false)}
+        esAgregarEquipo={cargarRoles}
+        />
         </div>        
     )
 

@@ -42,26 +42,20 @@ useEffect(() => {
 
         try {
             setCargandoDetalle(true);
-
             const respuesta = await axiosInstance.get(
                 `/equipo/detalle/${equipoVer.idEquipo}`
             );
-
             setDetalleEquipo(respuesta.data);
 
         } catch (error) {
-
             console.error('Error al consultar detalle:', error);
-
             setDetalleEquipo(null);
-
         } finally {
             setCargandoDetalle(false);
         }
     };
 
     cargarDetalleEquipo();
-
 }, [esAbierto, equipoVer?.idEquipo]);
 
 
@@ -122,80 +116,11 @@ useEffect(() => {
 
         {pestanaActiva === 'general' && (
           <div>
-          <div className=" border-l-3 rounded-l mt-2 p-1 bg-gray-200 rounded-xl border-blue-600">
+          <div className=" rounded-l mt-2 p-1">
             
-            <span className="font-bold text-2xl">Información del equipo:</span>
+            <span className="font-bold text-2xl bg-blue-200 border-b-2 rounded-t-2xl p-1 border-blue-600  border-l-3 ">Información del equipo:</span>
 
-            <div className="grid grid-cols-3 text-xl">
-            
-            <div>
-                <span className="font-bold">Tipo: </span>
-                <span>{equipoVer.nombreTipoEquipo|| 'N/A'}</span>
-            </div>
-            
-            <div>
-                <span className="font-bold">Marca: </span>
-                <span>{equipo.marca || 'N/A'}</span>
-            </div>
-            
-            <div>
-                <span className="font-bold">Modelo: </span>
-                <span>{equipo.modelo || 'N/A'}</span>
-            </div>
-
-            <div>
-                <span className="font-bold">Serial: </span>
-                <span>{equipo.serial || 'N/A'}</span>
-            </div>
-            
-            <div>
-                <span className="font-bold">Hostname: </span>
-                <span>{equipo.hostname || 'N/A'}</span>
-            </div>
-            <div>
-                <span className="font-bold">Procesador: </span>
-                <span>{equipo.procesador || 'N/A'}</span>
-            </div>
-            <div>
-                <span className="font-bold">Ram: </span>
-                <span>{equipo.ram || 'N/A'} GB</span>
-            </div>
-            <div>
-                <span className="font-bold">Tipo Disco: </span>
-                <span>{equipo.nombreTipoDisco || 'N/A'}</span>
-            </div>
-            <div>
-                <span className="font-bold">Disco: </span>
-                <span>{equipo.disco || 'N/A'} GB</span>
-            </div>
-            <div>
-                <span className="font-bold">S.O: </span>
-                <span>{equipo.tipoSitemaOperativo || 'N/A'}</span>
-            </div>
-            <div>
-                <span className="font-bold">Fecha compra: </span>
-                <span>{equipo.fechacompra || 'N/A'}</span>
-            </div>
-            <div>
-                <span className="font-bold">Garantia: </span>
-                <span>{equipo.garantia || 'N/A'} meses</span>
-            </div>
-
-
-
-
-
-            </div>
-
-          </div>
-
-
-
-           <div className=" border-l-3 rounded-l mt-2 p-1 bg-gray-200 rounded-xl border-green-600">
-            
-            <span className="font-bold text-2xl">Monitor asignado:</span>
-
-            <div className="grid grid-cols-3 text-xl">
+            <div className="grid grid-cols-3 text-xl bg-blue-100/70 p-1 rounded-b-2xl mt-1 border-blue-600  border-l-3">
             
             <div>
                 <span className="font-bold">Tipo: </span>
@@ -258,78 +183,11 @@ useEffect(() => {
 
           </div>
 
-
-           <div className=" border-l-3 rounded-l mt-2 p-1 bg-gray-200 rounded-xl border-blue-600">
+          <div className=" rounded-l mt-2 p-1">
             
-            <span className="font-bold text-2xl">Información del equipo:</span>
+            <span className="font-bold text-2xl bg-green-200 border-b-2 rounded-t-2xl p-1 border-green-600  border-l-3 ">Información del monitor:</span>
 
-            <div className="grid grid-cols-3 text-xl">
-            
-            <div>
-                <span className="font-bold">Tipo: </span>
-                <span>{equipoVer.nombreTipoEquipo|| 'N/A'}</span>
-            </div>
-            
-            <div>
-                <span className="font-bold">Marca: </span>
-                <span>{equipo.marca || 'N/A'}</span>
-            </div>
-            
-            <div>
-                <span className="font-bold">Modelo: </span>
-                <span>{equipo.modelo || 'N/A'}</span>
-            </div>
-
-            <div>
-                <span className="font-bold">Serial: </span>
-                <span>{equipo.serial || 'N/A'}</span>
-            </div>
-            
-            <div>
-                <span className="font-bold">Hostname: </span>
-                <span>{equipo.hostname || 'N/A'}</span>
-            </div>
-            <div>
-                <span className="font-bold">Procesador: </span>
-                <span>{equipo.procesador || 'N/A'}</span>
-            </div>
-            <div>
-                <span className="font-bold">Ram: </span>
-                <span>{equipo.ram || 'N/A'} GB</span>
-            </div>
-            <div>
-                <span className="font-bold">Tipo Disco: </span>
-                <span>{equipo.nombreTipoDisco || 'N/A'}</span>
-            </div>
-            <div>
-                <span className="font-bold">Disco: </span>
-                <span>{equipo.disco || 'N/A'} GB</span>
-            </div>
-            <div>
-                <span className="font-bold">S.O: </span>
-                <span>{equipo.tipoSitemaOperativo || 'N/A'}</span>
-            </div>
-            <div>
-                <span className="font-bold">Fecha compra: </span>
-                <span>{equipo.fechacompra || 'N/A'}</span>
-            </div>
-            <div>
-                <span className="font-bold">Garantia: </span>
-                <span>{equipo.garantia || 'N/A'} meses</span>
-            </div>
-
-
-
-
-
-            </div>
-
-          </div>
-           <div className=" border-l-3 rounded-l mt-2 p-1 bg-gray-200 rounded-xl border-blue-600">
-            
-            <span className="font-bold text-2xl">Información del equipo:</span>
-
-            <div className="grid grid-cols-3 text-xl">
+            <div className="grid grid-cols-3 text-xl bg-green-100 p-1 rounded-b-2xl mt-1 border-green-600  border-l-3">
             
             <div>
                 <span className="font-bold">Tipo: </span>
@@ -384,18 +242,15 @@ useEffect(() => {
                 <span>{equipo.garantia || 'N/A'} meses</span>
             </div>
 
-
-
-
-
             </div>
 
           </div>
-           <div className=" border-l-3 rounded-l mt-2 p-1 bg-gray-200 rounded-xl border-blue-600">
-            
-            <span className="font-bold text-2xl">Información del equipo:</span>
 
-            <div className="grid grid-cols-3 text-xl">
+          <div className=" rounded-l mt-2 p-1">
+            
+            <span className="font-bold text-2xl bg-red-200 border-b-2 rounded-t-2xl p-1 border-red-600  border-l-3 ">Información de perifericos:</span>
+
+            <div className="grid grid-cols-3 text-xl bg-red-100 p-1 rounded-b-2xl mt-1 border-red-600  border-l-3">
             
             <div>
                 <span className="font-bold">Tipo: </span>
@@ -450,17 +305,10 @@ useEffect(() => {
                 <span>{equipo.garantia || 'N/A'} meses</span>
             </div>
 
-
-
-
-
             </div>
-
           </div>
 
-
-          </div>
-          
+            </div>     
 
 
           
@@ -469,138 +317,8 @@ useEffect(() => {
 
          {pestanaActiva === 'asignacion' && (
             <div className="m-2">
-              <div className="grid grid-flow-col-1  gap-4">
-
-              <div className="row-span-1  rounded-2xl p-2 text-ml border-l-5 ">
-                <span className="text-2xl">Informacion tecnica:</span>
-
-                <div className="border-b-10">
-                  <h1>hola</h1>
-                </div>
-
-
-
-
-                <div className="text-center">
-                <span className="font-bold">Tipo:{equipoVer.nombreTipoEquipo|| 'N/A'}</span>
-                
-                </div>
-
-                <div className="border-b pb-1">
-                <span className="font-bold">Marca: </span>
-                <span>{equipo.marca || 'N/A'}</span>
-                </div>
-
-                <div className="border-b pb-1">
-                <span className="font-bold">Modelo: </span>
-                <span>{equipo.modelo || 'N/A'}</span>
-                </div>
-
-                <div className="border-b pb-1">
-                <span className="font-bold">Serial: </span>
-                <span>{equipo.serial|| 'N/A'}</span>
-                </div>
-
-                <div className="border-b pb-1">
-                <span className="font-bold">Hostname: </span>
-                <span>{equipo.hostname|| 'N/A'}</span>
-                </div>
-
-                <div className="border-b pb-1">
-                <span className="font-bold">Procesador: </span>
-                <span>{equipo.procesador|| 'N/A'}</span>
-                </div>
-
-
-                <div className="border-b pb-1">
-                <span className="font-bold">Ram: </span>
-                <span>{equipo.ram || 'N/A'}GB</span>
-                </div>
-
-
-                <div className="border-b pb-1">
-                <span className="font-bold">Tipo disco: </span>
-                <span>{equipo.nombreTipoDisco|| 'N/A'}</span>
-                </div>
-
-                <div className="border-b pb-1">
-                <span className="font-bold">Disco: </span>
-                <span>{equipo.disco || 'N/A'}GB</span>
-                </div>
-
-                <div className="border-b pb-1">
-                <span className="font-bold">Sistema operativo: </span>
-                <span>{equipo.tipoSitemaOperativo || 'N/A'}</span>
-                </div>
-
-                <div className="border-b pb-1">
-                <span className="font-bold">Fecha compra: </span>
-                <span>{equipo.fechacompra || 'N/A'}</span>
-                </div>
-
-                <div className="border-b pb-1">
-                <span className="font-bold">Garantia: </span>
-                <span>{equipo.garantia || 'N/A'} meses</span>
-                </div>
-              </div>
-
-
-              <div className="bg-gray-200 rounded-2xl p-2">
-                <div className="border-b pb-1">
-                  <span className="text-xl font-bold">Asignación actual</span>
-                </div>
-
-                <div className="border-b pb-1">
-                  <span className="font-bold">Nombre: </span>
-                  <span>{equipo.nombreColaborador + ' ' + equipo.apellidoColaborador || 'N/A'}</span>
-                </div>
-
-
-                <div className="border-b pb-1">
-                  <span className="font-bold">Area: </span>
-                  <span>{equipo.areaColaborador || 'N/A'}</span>
-                </div>
-
-
-                <div className="border-b pb-1">
-                  <span className="font-bold">Cargo: </span>
-                  <span>{equipo.cargoColaborador|| 'N/A'}</span>
-                </div>
-
-                <div>
-                  <span className="font-bold">Asignado desde: </span>
-                  <span>{equipo.fechaAsignacion|| 'N/A'}</span>
-                </div>
-
-
-              </div>
-
-
-              <div className="bg-gray-200 rounded-2xl p-1 ">
-                <span className="flex text-center justify-center text-2xl font-bold pb-2">Acciones rapidas</span>
-              <div className=" content-center">
-                <a href="" className="flex border-2 rounded-xl  border-blue-600 text-center justify-center mb-2 hover:invert-50 ">
-                  <img src="./img/editar.svg" alt=""
-                    className='w-5'
-                    />
-                  Editar equipo</a>
-
-                <a href="" className="flex border-2 rounded-xl  border-blue-600 text-center justify-center mb-2 hover:invert-50 ">
-                  <img src="./img/Mante.svg" alt=""
-                    className='w-5'
-                    />
-                  Registrar mantenimiento</a>
-
-                <a href="" className="flex border-2 rounded-xl  border-blue-600 text-center justify-center hover:invert-50">
-                  <img src="./img/elimin.svg" alt=""
-                    className='w-5'
-                    />
-                  Dar de baja</a>
-              </div>
-              </div>
-              </div>
-
-
+                <button className="bg-green-500 m-2">Asignar monitor</button>
+                <button  className="bg-green-500 m-2">Asignar periferico</button>
               
             </div>
          )}
