@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useEffect } from "react";
 import ModalAgregarArea from "../componentes/modales/ModalAgregarArea.jsx";
 import ModalAgregarRoles from "../componentes/modales/ModalAgregarRoles.jsx";
-import ModalAgregarEquipo from "../componentes/modales/ModalAgregarEquipov2.jsx";
+
 
 
 
@@ -122,11 +122,7 @@ function informes (){
         />
 
 
-        <ModalAgregarEquipo
-        esAbierto={modalAgregarEquipo}
-        esCerrado={()=>setModalAgregarEquipo(false)}
-        esAgregarEquipo={cargarRoles}
-        />
+        
         </div>        
     )
 

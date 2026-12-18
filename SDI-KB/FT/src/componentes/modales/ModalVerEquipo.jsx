@@ -2,15 +2,46 @@ import React, { useState } from "react";
 import ModalCentrado from "../ModalCentral";
 import { useEffect } from "react";
 import axiosInstance from "../../api/axiosInstance";
+import Select from "react-select";
 
 function ModalVerEquipo({ esAbierto, esCerrado, equipoVer }) {
   const [pestanaActiva, setPestanaActiva] = useState('general');
   const [historial, setHistorial] = useState([]);
-  const [cargando, setCargando] = useState(false);
   const [detalleEquipo, setDetalleEquipo] = useState(null);
-  const [cargandoDetalle, setCargandoDetalle] = useState(false);
+  const [cargandoMonitores, setCargandoMonitores] = useState(false);
+  const [monitores, setMonitores] = useState([]);
+  const [monitorSeleccionado, setMonitorSeleccionado] = useState(null);
+  const [asignarMon,setAsignarMoni]=useState(null);
 
-  useEffect(() => {
+
+
+  useEffect (() =>{
+    if(!esAbierto || !asignarMon){
+        return;
+    }
+    const cargarMonitores = async() =>{
+        try{
+            setCargandoMonitores(true);
+            const respuesta = await axiosInstance.get(
+                "/asignaciones/monitor",
+                {
+                    params:{
+                        tipo:"Monitor"
+                    }
+                }
+            );
+            setMonitores(respuesta.data);
+        }catch(error){
+            console.error("Error al cargar monitores:", error);
+            setMonitores([]);
+        }finally{
+            setCargandoMonitores(false);
+        }
+    }; cargarMonitores();
+},[esAbierto,asignarMon]);
+    
+
+useEffect(() => {
     if(!esAbierto || !equipoVer?.idActivo){
       return;
     }
@@ -317,9 +348,72 @@ useEffect(() => {
 
          {pestanaActiva === 'asignacion' && (
             <div className="m-2">
-                <button className="bg-green-500 m-2">Asignar monitor</button>
+                <button 
+                type="button"
+                onClick={()=>setAsignarMoni(true)}
+                className="bg-green-500 m-2">Asignar monitor</button>
+
                 <button  className="bg-green-500 m-2">Asignar periferico</button>
+
+              {asignarMon == true &&(
+                <div className="bg-amber-200 p-4 rounded-lg">
+
+    <label className="block font-bold mb-2">
+        Buscar monitor por serial:
+    </label>
+
+    <Select
+        options={monitores.map((m) => ({
+            value: m.id,
+            label: `${m.serial} - ${m.marca} - ${m.modelo} - ${m.tamano}"`,
+            serial: m.serial
+        }))}
+
+        value={monitorSeleccionado}
+
+        onChange={setMonitorSeleccionado}
+
+        placeholder="Escriba el serial del monitor..."
+
+        isSearchable
+        isClearable
+
+        noOptionsMessage={() => "No se encontraron monitores"}
+
+        loadingMessage={() => "Cargando monitores..."}
+
+        isLoading={cargandoMonitores}
+    />
+
+    {monitorSeleccionado && (
+        <div className="mt-3 p-3 bg-white rounded-lg">
+            <p>
+                <strong>Serial:</strong>{" "}
+                {monitorSeleccionado.serial}
+            </p>
+
+            <p>
+                <strong>ID:</strong>{" "}
+                {monitorSeleccionado.value}
+            </p>
+        </div>
+    )}
+
+    <button
+        type="button"
+        onClick={() => {
+            setAsignarMoni(false);
+            setMonitorSeleccionado(null);
+        }}
+        className="bg-red-500 text-white px-3 py-2 rounded-lg mt-3"
+    >
+        Cerrar
+    </button>
+
+</div>
+              )
               
+              }
             </div>
          )}
 
